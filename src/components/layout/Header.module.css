@@ -1,0 +1,179 @@
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 20;
+  color: var(--cream);
+}
+
+.bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 84px;
+}
+
+.bar::after {
+  content: '';
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: -1px;
+  height: 1px;
+  background: rgb(243 239 229 / 0.34);
+}
+
+.stuck {
+  position: fixed;
+  background: rgb(24 59 44 / 0.94);
+  backdrop-filter: blur(8px);
+  animation: drop 0.35s ease-out;
+}
+
+@keyframes drop {
+  from {
+    translate: 0 -100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stuck {
+    animation: none;
+  }
+}
+
+.nav {
+  display: none;
+}
+
+.nav ul {
+  display: flex;
+  align-items: center;
+  gap: var(--nav-gap);
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  font-size: 13px;
+  font-weight: 500;
+  position: relative;
+}
+
+/* Perbesar area sentuh tanpa mengubah tampilan */
+.nav a::before {
+  content: '';
+  position: absolute;
+  inset: -4px -6px;
+}
+
+.nav a:hover {
+  color: var(--lime);
+}
+
+.nav a[aria-current] {
+  color: var(--lime);
+  font-weight: 700;
+}
+
+.nav a.contact {
+  padding-inline: 14px;
+  border: 1px solid rgb(243 239 229 / 0.58);
+}
+
+.menuButton,
+.closeButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 11px;
+  background: none;
+  border: 1px solid rgb(243 239 229 / 0.56);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.drawer {
+  width: calc(100vw - 55px);
+  max-width: 420px;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  padding: 20px 24px 24px;
+  border: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--green-deep);
+  color: var(--cream);
+}
+
+.drawer::backdrop {
+  background: rgb(12 30 22 / 0.6);
+}
+
+.drawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.closeButton span {
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.destinations {
+  margin-top: 46px;
+  border-top: 1px solid rgb(243 239 229 / 0.28);
+}
+
+.destinations li {
+  border-bottom: 1px solid rgb(243 239 229 / 0.28);
+}
+
+.destinations a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-block: 13px;
+  font-family: var(--serif);
+  font-size: 38px;
+  font-weight: 500;
+  letter-spacing: -0.6px;
+}
+
+.destinations span {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--lime);
+}
+
+.signature {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 32px;
+  font-size: 12px;
+}
+
+.signature p:first-child {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--lime);
+}
+
+@media (min-width: 768px) {
+  .nav {
+    display: block;
+  }
+
+  .menuButton {
+    display: none;
+  }
+}

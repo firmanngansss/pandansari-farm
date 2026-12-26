@@ -1,0 +1,145 @@
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: var(--h-hero);
+  overflow: hidden;
+  background: var(--green);
+  color: var(--cream);
+}
+
+.media,
+.scrim,
+.fill {
+  position: absolute;
+  inset: 0;
+}
+
+.fill {
+  position: absolute;
+}
+
+.scrim {
+  background:
+    linear-gradient(180deg, rgb(12 30 22 / 0.65) 0%, rgb(12 30 22 / 0.1) 21%, rgb(12 30 22 / 0.03) 60%, rgb(12 30 22 / 0.88) 100%),
+    linear-gradient(90deg, rgb(16 38 29 / 0.65) 0%, rgb(16 38 29 / 0.24) 58%, rgb(16 38 29 / 0.02) 100%);
+}
+
+.story {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 17px;
+  padding-top: var(--hero-top);
+  padding-bottom: 100px;
+}
+
+.series {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 13px;
+  letter-spacing: 2.1px;
+  color: var(--lime);
+}
+
+.series::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--lime);
+}
+
+.title {
+  font-size: var(--fs-hero);
+  line-height: var(--lh-hero);
+  letter-spacing: -1.8px;
+}
+
+.title span span,
+.title em {
+  display: block;
+}
+
+.wide {
+  display: none;
+}
+
+.narrow {
+  display: block;
+}
+
+.support {
+  max-width: 370px;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.index {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  translate: -50% 0;
+}
+
+.indexRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 50px;
+  border-top: 1px solid rgb(243 239 229 / 0.35);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.1px;
+}
+
+.indexRow a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.indexRow a span {
+  color: var(--lime);
+  font-size: 16px;
+}
+
+@media (min-width: 390px) {
+  .support {
+    max-width: 324px;
+  }
+}
+
+@media (min-width: 768px) {
+  .story {
+    gap: 22px;
+  }
+
+  .title {
+    letter-spacing: -2.8px;
+  }
+
+  .wide {
+    display: block;
+  }
+
+  .narrow {
+    display: none;
+  }
+
+  .support {
+    max-width: 370px;
+    font-size: 18px;
+    line-height: 26px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .title {
+    letter-spacing: -4.5px;
+  }
+}

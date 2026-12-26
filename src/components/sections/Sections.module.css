@@ -1,0 +1,189 @@
+/* Gaya bersama untuk Our Process, Beyond the Harvest, dan Our Coffee */
+.process {
+  padding-block: var(--process-pt) var(--process-pb);
+}
+
+.coffee {
+  padding-block: var(--coffee-pt) var(--coffee-pb);
+}
+
+.chapter {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.chapterTitle {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--olive);
+}
+
+.processTitle,
+.coffeeTitle {
+  color: var(--green);
+}
+
+.processTitle {
+  font-size: var(--fs-process);
+  line-height: var(--lh-process);
+  letter-spacing: -1.8px;
+}
+
+.coffeeTitle {
+  font-size: var(--fs-coffee);
+  line-height: var(--lh-coffee);
+  letter-spacing: -2px;
+}
+
+.chapterText {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+}
+
+.stages {
+  margin-top: 25px;
+  border-bottom: 1px solid var(--line);
+}
+
+.lineup {
+  display: grid;
+  gap: 26px;
+  margin-top: 22px;
+}
+
+.beyond {
+  padding-block: var(--beyond-pt) var(--beyond-pb);
+  background: var(--green-deep);
+  color: var(--cream);
+}
+
+.marker {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgb(197 205 182 / 0.31);
+  color: var(--lime);
+}
+
+.series {
+  display: none;
+  color: var(--sage);
+}
+
+.spread {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 24px;
+}
+
+.study {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.studyImage {
+  height: var(--study-img-h);
+}
+
+.studyCaption span:first-child {
+  color: var(--lime);
+}
+
+.journal {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.beyondTitle {
+  font-size: var(--fs-beyond);
+  line-height: var(--lh-beyond);
+  letter-spacing: -1.4px;
+}
+
+.journalText {
+  max-width: 390px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.topics {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--sage);
+}
+
+.topics li {
+  display: flex;
+  gap: 11px;
+}
+
+.topics span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: var(--lime);
+}
+
+@media (max-width: 767px) {
+  .journalText {
+    max-width: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .chapter {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .chapterTitle {
+    gap: 20px;
+  }
+
+  .chapterText {
+    width: clamp(245px, 11.2vw + 160px, 320px);
+    flex-shrink: 0;
+  }
+
+  .stages {
+    margin-top: 34px;
+  }
+
+  .lineup {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(17px, 1.9vw - 3px, 25px);
+    margin-top: 37px;
+  }
+
+  .marker {
+    padding-bottom: 32px;
+  }
+
+  .series {
+    display: block;
+  }
+
+  .spread {
+    display: grid;
+    /* 350/684 di 768, 680/1272 di 1440 */
+    grid-template-columns: 52.5% 1fr;
+    align-items: center;
+    column-gap: clamp(42px, 8.04vw - 20px, 96px);
+    margin-top: 32px;
+  }
+
+  .journal {
+    gap: 22px;
+  }
+}

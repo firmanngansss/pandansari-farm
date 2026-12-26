@@ -1,0 +1,76 @@
+.section {
+  position: relative;
+  min-height: var(--h-farm);
+  overflow: hidden;
+  background: var(--green);
+  color: var(--cream);
+}
+
+.media,
+.scrim {
+  position: absolute;
+  inset: 0;
+}
+
+.media {
+  position: absolute;
+}
+
+.scrim {
+  background: linear-gradient(180deg, rgb(16 38 29 / 0.16) 0%, rgb(16 38 29 / 0.03) 28%, rgb(16 38 29 / 0.43) 58%, rgb(16 38 29 / 0.92) 100%);
+}
+
+.copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding-top: var(--farm-top);
+  padding-bottom: 80px;
+}
+
+.label {
+  color: var(--lime);
+}
+
+.title {
+  font-size: var(--fs-farm);
+  line-height: var(--lh-farm);
+  letter-spacing: -2px;
+}
+
+.text {
+  max-width: 450px;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+}
+
+.captionWrap {
+  position: absolute;
+  left: 50%;
+  bottom: 29px;
+  translate: -50% 0;
+}
+
+.caption {
+  padding-top: 19px;
+  border-top: 1px solid rgb(243 239 229 / 0.32);
+}
+
+.caption span:first-child {
+  color: var(--lime);
+}
+
+@media (min-width: 768px) {
+  .copy {
+    gap: 20px;
+    padding-bottom: 65px;
+  }
+}
+
+/* Tablet: rapatkan sedikit agar teks tidak menempel pada garis caption */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .copy {
+    gap: 16px;
+  }
+}

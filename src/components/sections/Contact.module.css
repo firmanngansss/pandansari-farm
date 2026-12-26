@@ -1,0 +1,70 @@
+.section {
+  position: relative;
+  min-height: var(--h-contact);
+  overflow: hidden;
+  background: var(--green);
+  color: var(--cream);
+}
+
+.media,
+.scrim {
+  position: absolute;
+  inset: 0;
+}
+
+.media {
+  position: absolute;
+}
+
+.scrim {
+  background: linear-gradient(180deg, rgb(16 38 29 / 0.38) 0%, rgb(16 38 29 / 0.65) 38%, rgb(16 38 29 / 0.7) 70%, rgb(16 38 29 / 0.84) 100%);
+}
+
+.invitation {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding-top: var(--contact-top);
+  padding-bottom: 60px;
+  text-align: center;
+}
+
+.label {
+  color: var(--lime);
+}
+
+.title {
+  font-size: var(--fs-contact);
+  line-height: var(--lh-contact);
+  letter-spacing: -2.1px;
+}
+
+.text {
+  max-width: 380px;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.primary {
+  gap: 10px;
+  padding-inline: 17px;
+}
+
+@media (min-width: 768px) {
+  .invitation {
+    gap: 21px;
+  }
+
+  .actions {
+    gap: 14px;
+  }
+}
