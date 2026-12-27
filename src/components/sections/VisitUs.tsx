@@ -1,0 +1,46 @@
+import { useState } from 'react'
+import { location, sections } from '../../content/site'
+import { Button } from '../ui/Button'
+import { ChapterLabel, SectionHeading } from '../ui/Typography'
+import styles from './VisitUs.module.css'
+
+const { lat, lon } = location
+const bbox = [lon - 0.03, lat - 0.02, lon + 0.03, lat + 0.02].join(',')
+const MAP = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat},${lon}`
+const DIRECTIONS = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`
+
+export function VisitUs() {
+  // Peta baru menangkap scroll/geser setelah pengguna mengaktifkannya
+  const [active, setActive] = useState(false)
+
+  return (
+    <section id={sections.visit} className={styles.section} aria-labelledby="visit-title" data-section>
+      <div className={`container ${styles.layout}`}>
+        <div className={styles.copy}>
+          <ChapterLabel className={styles.label}>08 / VISIT US</ChapterLabel>
+          <SectionHeading id="visit-title" first="Find Your Way" second="to Pandansari." className={styles.title} />
+          <address className={styles.address} data-reveal="up">
+            {location.address.map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+          </address>
+          <p className={styles.note}>
+            The marker shows a reference point for Pandansari village, not the confirmed location of the farm or its facilities.
+            Please arrange any visit with the farm first.
+          </p>
+          <Button href={DIRECTIONS} arrow="↗" variant="solid">
+            Get Directions
+          </Button>
+        </div>
+        <div className={styles.map} data-reveal="up" onPointerLeave={() => setActive(false)}>
+          <iframe src={MAP} title="Map of Pandansari village, Paguyangan, Brebes" loading="lazy" tabIndex={active ? 0 : -1} />
+          {!active && (
+            <button type="button" className={styles.activate} onClick={() => setActive(true)}>
+              <span>Tap to use map</span>
+            </button>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}

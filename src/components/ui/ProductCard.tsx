@@ -1,27 +1,25 @@
-import type { products } from '../../content/site'
-import { Button } from './Button'
+import type { Product } from '../../content/site'
 import { Picture } from './Picture'
 import styles from './ProductCard.module.css'
 
-type Props = (typeof products)[number]
+type Props = { product: Product; number: string; onView: () => void }
 
-export function ProductCard({ number, status, name, origin, process, note, url, photo }: Props) {
+export function ProductCard({ product, number, onView }: Props) {
   return (
-    <li className={styles.card} data-stagger-item>
-      <Picture photo={photo} sizes="(max-width: 767px) 100vw, 410px" className={styles.image} />
-      <p className={styles.status}>
-        {number} / {status}
-      </p>
-      <h3 className={styles.name}>{name}</h3>
+    <article className={styles.card}>
+      <Picture photo={product.photo} sizes="(max-width: 767px) 84vw, 410px" className={styles.image} />
+      <p className={styles.status}>{number} / CONCEPT — TO BE CONFIRMED</p>
+      <h3 className={styles.name}>{product.name}</h3>
+      <p className={styles.tagline}>{product.tagline}</p>
       <p className={styles.meta}>
-        Origin: {origin}
+        {product.variety}
         <br />
-        Process: {process}
+        {product.weight}
       </p>
-      <p className={styles.note}>{note}</p>
-      <Button href={url} arrow="↗" className={styles.link}>
-        Explore on Shopee
-      </Button>
-    </li>
+      <button type="button" className={styles.link} onClick={onView} aria-haspopup="dialog">
+        View details <span className="sr-only">of {product.name}</span>
+        <span aria-hidden="true">↗</span>
+      </button>
+    </article>
   )
 }

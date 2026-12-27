@@ -24,6 +24,21 @@
   white-space: nowrap;
 }
 
+.solid,
+.outline {
+  transition: background-color 0.25s, color 0.25s, translate 0.25s;
+}
+
+.button.solid:not([aria-disabled]):hover {
+  translate: 0 -2px;
+  background: #eef3c4;
+}
+
+.button.outline:not([aria-disabled]):hover {
+  translate: 0 -2px;
+  background: rgb(243 239 229 / 0.14);
+}
+
 .button[aria-disabled] {
   cursor: default;
 }

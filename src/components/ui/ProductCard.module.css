@@ -1,4 +1,5 @@
 .card {
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -33,14 +34,45 @@
   line-height: 20px;
 }
 
-.note {
-  font-size: 13px;
-  line-height: 18px;
+.tagline {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-style: italic;
+  line-height: 23px;
   color: var(--olive);
 }
 
 .link {
+  display: inline-flex;
+  align-items: center;
   align-self: flex-start;
   gap: 10px;
+  min-height: 45px;
+  margin-top: auto;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-size: 13px;
+  font-weight: 700;
   color: var(--olive);
+  cursor: pointer;
+}
+
+.link span:last-child {
+  font-size: 16px;
+  transition: translate 0.25s;
+}
+
+.link:hover span:last-child {
+  translate: 3px -2px;
+}
+
+.image img {
+  transition: transform 0.7s ease;
+}
+
+@media (hover: hover) {
+  .card:hover .image img {
+    transform: scale(1.04);
+  }
 }

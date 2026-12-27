@@ -1,0 +1,85 @@
+.list {
+  border-top: 1px solid var(--line);
+}
+
+.item {
+  border-bottom: 1px solid var(--line);
+}
+
+.question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  min-height: 64px;
+  padding: 14px 0;
+  background: none;
+  border: 0;
+  text-align: left;
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 27px;
+  color: var(--green);
+  cursor: pointer;
+}
+
+.sign {
+  position: relative;
+  flex: 0 0 14px;
+  height: 14px;
+}
+
+.sign::before,
+.sign::after {
+  content: '';
+  position: absolute;
+  inset: 6px 0;
+  background: currentColor;
+  transition: rotate 0.35s;
+}
+
+.sign::after {
+  rotate: 90deg;
+}
+
+[data-open] .sign::after {
+  rotate: 0deg;
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s ease;
+}
+
+[data-open] .panel {
+  grid-template-rows: 1fr;
+}
+
+.clip {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.answer {
+  max-width: 640px;
+  padding-bottom: 14px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.pending {
+  padding-bottom: 18px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--brown);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .sign::after {
+    transition: none;
+  }
+}

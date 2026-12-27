@@ -14,3 +14,13 @@ npm run build    # hasil di dist/
 
 Foto dimuat langsung dari Unsplash (perlu internet) dan hanya sementara.
 Sebelum rilis: ganti foto, isi `externalLinks` dan data produk, pasang film hero.
+
+## Data yang masih perlu dikonfirmasi owner
+
+Ubah semuanya di `src/content/site.ts`.
+
+- `products`: nama, varian, proses, ukuran, harga, foto kemasan asli.
+- `testimonials`: ulasan pelanggan asli beserta izin tayang (saat ini placeholder).
+- `faqs`: isi bagian `pending`.
+- `externalLinks`: Instagram, Shopee, WhatsApp, kontak.
+- `location`: titik saat ini adalah titik referensi desa, bukan lokasi kebun.

@@ -1,0 +1,31 @@
+.section {
+  padding-block: var(--process-pt) var(--process-pb);
+  border-top: 1px solid var(--line);
+}
+
+.layout {
+  display: grid;
+  gap: 24px;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--olive);
+}
+
+.title {
+  font-size: var(--fs-process);
+  line-height: var(--lh-process);
+  letter-spacing: -1.8px;
+  color: var(--green);
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: 2fr 3fr;
+    align-items: start;
+    gap: 48px;
+  }
+}

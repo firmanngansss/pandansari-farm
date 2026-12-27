@@ -21,8 +21,11 @@ export function useHeaderState() {
       }
       // Section terakhir bisa lebih pendek dari layar
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-        current = sections.contact
+        current = sections.visit
       }
+      // Bagian tanpa menu sendiri mengikuti section induknya
+      const contact = document.getElementById(sections.contact)
+      if (contact && contact.getBoundingClientRect().top <= line) current = sections.visit
       setActive(current)
     }
     const onScroll = () => {

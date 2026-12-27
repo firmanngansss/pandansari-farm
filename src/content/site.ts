@@ -21,6 +21,8 @@ export const photos = {
   pack1: { id: 'photo-1790861286814-0fcb8ed0a4c9', alt: 'Contoh kemasan kopi kertas cokelat', credit: 'Vitalii Abakumov' },
   pack2: { id: 'photo-1706881812145-61f38a1d431c', alt: 'Contoh kemasan kopi', credit: 'Mockup Free' },
   pack3: { id: 'photo-1706881811931-12e3692a20b2', alt: 'Contoh kemasan kopi', credit: 'Mockup Free' },
+  pack4: { id: 'photo-1780586585172-dcdead6332c4', alt: 'Contoh kemasan kopi pouch hijau di tangan', credit: 'Vitalii Abakumov' },
+  pack5: { id: 'photo-1712402832925-d41c446883d3', alt: 'Contoh kemasan kopi dengan secangkir kopi', credit: 'Point Normal' },
   closing: { id: 'photo-1633437805600-2c58bf56663c', alt: 'Lembah hijau dikelilingi pegunungan', credit: 'Dhan Sugui' },
 } satisfies Record<string, Photo>
 
@@ -31,16 +33,37 @@ export const sections = {
   process: 'our-process',
   beyond: 'beyond-the-harvest',
   coffee: 'our-coffee',
+  testimonials: 'testimonials',
+  faq: 'faq',
+  visit: 'visit-us',
   contact: 'contact',
 } as const
 
-export const navLinks = [
+export type NavLink = { id: string; label: string }
+export type NavItem = NavLink & { children?: NavLink[] }
+
+/** Desktop: tiga section cerita digabung dalam satu grup. */
+export const navItems: NavItem[] = [
   { id: sections.home, label: 'Home' },
-  { id: sections.story, label: 'Our Story' },
-  { id: sections.process, label: 'Our Process' },
+  {
+    id: sections.story,
+    label: 'Our Story',
+    children: [
+      { id: sections.story, label: 'Our Story' },
+      { id: sections.farm, label: 'Our Farm' },
+      { id: sections.process, label: 'Our Process' },
+    ],
+  },
   { id: sections.coffee, label: 'Our Coffee' },
-  { id: sections.contact, label: 'Contact' },
+  { id: sections.testimonials, label: 'Testimonials' },
+  { id: sections.faq, label: 'FAQ' },
+  { id: sections.visit, label: 'Visit Us' },
 ]
+
+/** Menu mobile: semua tujuan dalam satu daftar. */
+export const navLinks: NavLink[] = navItems
+  .flatMap((item) => item.children ?? [item])
+  .map((link) => (link.id === sections.visit ? { ...link, label: 'Visit Us / Contact' } : link))
 
 /** Isi dengan URL asli. Tautan kosong ditampilkan nonaktif. */
 export const externalLinks = {
@@ -59,13 +82,104 @@ export const stages = [
 
 export const topics = ['Fermentation', 'Micro lots', 'Collaborations']
 
-export const products = [photos.pack1, photos.pack2, photos.pack3].map((photo, index) => ({
-  number: `0${index + 1}`,
-  status: 'PRODUCT PLACEHOLDER',
-  name: '[Product name]',
-  origin: '[To be supplied]',
-  process: '[To be supplied]',
-  note: 'Verified lot details will appear here.',
-  url: externalLinks.shopee,
-  photo,
-}))
+export type Product = {
+  name: string
+  tagline: string
+  description: string
+  variety: string
+  weight: string
+  photo: Photo
+  url: string
+}
+
+/** DATA KONSEP — semua nama, varian, dan ukuran harus dikonfirmasi owner. */
+export const products: Product[] = [
+  {
+    name: 'Morning Slope',
+    tagline: 'A bright start, rooted in the highlands.',
+    description: 'Imagined as the everyday introduction to the farm: a clean, gently lively cup for slow mornings and first pours.',
+    variety: 'Arabica · Full washed · Whole bean',
+    weight: '250 g',
+    photo: photos.pack1,
+    url: externalLinks.shopee,
+  },
+  {
+    name: 'Honey Hour',
+    tagline: 'Sweetness given time to settle.',
+    description: 'A concept for the afternoon cup, built around honey processing and the patience it asks for, with a rounder, softer character in mind.',
+    variety: 'Arabica · Honey process · Whole bean',
+    weight: '200 g',
+    photo: photos.pack2,
+    url: externalLinks.shopee,
+  },
+  {
+    name: 'Slow Sun',
+    tagline: 'Dried whole, with nothing rushed.',
+    description: 'A proposed natural-process lot, where the cherry dries around the bean and drying care shapes a fuller, fruit-leaning profile.',
+    variety: 'Arabica · Natural process · Whole bean',
+    weight: '200 g',
+    photo: photos.pack3,
+    url: externalLinks.shopee,
+  },
+  {
+    name: 'Field Pour',
+    tagline: 'The farm, one cup at a time.',
+    description: 'Single-serve drip bags intended for desks, journeys and gifts: the ritual of pour-over with nothing but hot water.',
+    variety: 'Arabica · Drip bags',
+    weight: '10 × 10 g',
+    photo: photos.pack4,
+    url: externalLinks.shopee,
+  },
+  {
+    name: 'House Gathering',
+    tagline: 'Made for the table everyone shares.',
+    description: 'A concept blend for tubruk and larger brews, meant to be generous, steady and at home with milk or a little palm sugar.',
+    variety: 'Arabica–Robusta blend · Ground',
+    weight: '500 g',
+    photo: photos.pack5,
+    url: externalLinks.shopee,
+  },
+]
+
+/** Placeholder tata letak, BUKAN ulasan pelanggan. Ganti dengan ulasan asli berizin. */
+export const testimonials = [
+  { customer: 'Customer 01', focus: 'AROMA', quote: '[A customer’s own words about the aroma and first impression.]' },
+  { customer: 'Customer 02', focus: 'ACIDITY & FLAVOUR', quote: '[A customer’s own words about flavour, brightness and aftertaste.]' },
+  { customer: 'Customer 03', focus: 'BODY & BALANCE', quote: '[A customer’s own words about body, balance and how they brew it.]' },
+]
+
+export type Faq = { question: string; answer: string; pending?: string }
+
+export const faqs: Faq[] = [
+  {
+    question: 'Where does Pandansari Farm source its coffee?',
+    answer: 'We manage our coffee from cultivation and harvest through post-harvest processing. Pandansari is a village in Paguyangan, Brebes, Central Java.',
+    pending: 'Growing area, altitude and varieties.',
+  },
+  {
+    question: 'What coffee products are available?',
+    answer: 'The five coffees shown on this page are a concept line-up. The confirmed range, sizes and prices have not been published yet.',
+    pending: 'Product list, sizes and prices.',
+  },
+  {
+    question: 'How is the coffee processed?',
+    answer: 'Ripe cherries are harvested with care, prepared for drying, monitored as they dry, then sorted and inspected. Fermentation is one part of post-harvest processing we can explore.',
+  },
+  {
+    question: 'Can customers purchase Pandansari Farm coffee online?',
+    answer: 'An official online store link has not been published on this website yet.',
+    pending: 'Shopee, WhatsApp or other order channels.',
+  },
+  {
+    question: 'Does Pandansari Farm offer business partnerships?',
+    answer: 'We welcome questions about working together.',
+    pending: 'Partnership types, minimum order and contact person.',
+  },
+]
+
+/** Titik referensi DESA Pandansari (Wikidata Q13095694), bukan lokasi kebun. */
+export const location = {
+  address: ['Desa Pandansari, Kecamatan Paguyangan', 'Kabupaten Brebes, Jawa Tengah', 'Indonesia'],
+  lat: -7.27167,
+  lon: 109.12361,
+}

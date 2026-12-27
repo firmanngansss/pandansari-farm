@@ -1,28 +1,32 @@
+import { useState } from 'react'
 import { products, sections } from '../../content/site'
+import type { Product } from '../../content/site'
+import { Carousel } from '../ui/Carousel'
 import { ProductCard } from '../ui/ProductCard'
-import { ChapterLabel, SectionHeading } from '../ui/Typography'
+import { ProductDialog } from '../ui/ProductDialog'
+import { SectionIntro } from '../ui/SectionIntro'
 import styles from './Sections.module.css'
 
 export function OurCoffee() {
+  const [selected, setSelected] = useState<Product | null>(null)
+
   return (
     <section id={sections.coffee} className={styles.coffee} aria-labelledby="coffee-title" data-section>
       <div className="container">
-        <div className={styles.chapter}>
-          <div className={styles.chapterTitle}>
-            <ChapterLabel>05 / OUR COFFEE</ChapterLabel>
-            <SectionHeading id="coffee-title" first="From Our Farm" second="to Your Cup." className={styles.coffeeTitle} />
-          </div>
-          <p className={styles.chapterText}>
-            The journey ends in the cup. Explore each coffee’s origin, how it was processed, and the work that brought
-            it here.
-          </p>
-        </div>
-        <ul className={styles.lineup} data-stagger>
-          {products.map((product) => (
-            <ProductCard key={product.number} {...product} />
+        <SectionIntro
+          label="05 / OUR COFFEE"
+          id="coffee-title"
+          first="From Our Farm"
+          second="to Your Cup."
+          text="Five ways to carry the harvest home. This is a concept collection: names, lots and sizes will be confirmed by the farm."
+        />
+        <Carousel label="Coffee collection" blocked={selected !== null}>
+          {products.map((product, i) => (
+            <ProductCard key={product.name} product={product} number={`0${i + 1}`} onView={() => setSelected(product)} />
           ))}
-        </ul>
+        </Carousel>
       </div>
+      <ProductDialog product={selected} onClose={() => setSelected(null)} />
     </section>
   )
 }

@@ -1,0 +1,42 @@
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--olive);
+}
+
+.heading {
+  color: var(--green);
+  font-size: var(--fs-process);
+  line-height: var(--lh-process);
+  letter-spacing: -1.8px;
+}
+
+.text {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+}
+
+@media (min-width: 768px) {
+  .intro {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .title {
+    gap: 20px;
+  }
+
+  .text {
+    width: clamp(245px, 11.2vw + 160px, 320px);
+    flex-shrink: 0;
+  }
+}

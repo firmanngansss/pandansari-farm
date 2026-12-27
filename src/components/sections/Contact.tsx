@@ -10,14 +10,14 @@ export function Contact() {
       <Picture photo={photos.closing} sizes="(max-width: 767px) 260vw, 100vw" parallax decorative className={styles.media} />
       <div className={styles.scrim} />
       <div className={`container ${styles.invitation}`}>
-        <ChapterLabel className={styles.label}>06 / KEEP IN TOUCH</ChapterLabel>
+        <ChapterLabel className={styles.label}>09 / KEEP IN TOUCH</ChapterLabel>
         <SectionHeading id="contact-title" first="Discover the Story" second="Behind Every Bean." className={styles.title} />
         <p className={styles.text}>For questions about our coffee or working together, we’d love to hear from you.</p>
         <div className={styles.actions}>
           <Button href={`#${sections.coffee}`} arrow="↗" variant="solid" className={styles.primary}>
             Explore Our Coffee
           </Button>
-          <Button href={externalLinks.getInTouch} arrow="↗" variant="outline">
+          <Button href={externalLinks.getInTouch || `#${sections.visit}`} arrow="↗" variant="outline">
             Get in Touch
           </Button>
         </div>

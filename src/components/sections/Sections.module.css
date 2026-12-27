@@ -20,8 +20,7 @@
   color: var(--olive);
 }
 
-.processTitle,
-.coffeeTitle {
+.processTitle {
   color: var(--green);
 }
 
@@ -29,12 +28,6 @@
   font-size: var(--fs-process);
   line-height: var(--lh-process);
   letter-spacing: -1.8px;
-}
-
-.coffeeTitle {
-  font-size: var(--fs-coffee);
-  line-height: var(--lh-coffee);
-  letter-spacing: -2px;
 }
 
 .chapterText {
@@ -45,12 +38,6 @@
 .stages {
   margin-top: 25px;
   border-bottom: 1px solid var(--line);
-}
-
-.lineup {
-  display: grid;
-  gap: 26px;
-  margin-top: 22px;
 }
 
 .beyond {
@@ -158,12 +145,6 @@
 
   .stages {
     margin-top: 34px;
-  }
-
-  .lineup {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(17px, 1.9vw - 3px, 25px);
-    margin-top: 37px;
   }
 
   .marker {

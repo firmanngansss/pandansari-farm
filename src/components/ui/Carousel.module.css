@@ -1,0 +1,113 @@
+.carousel {
+  margin-top: 26px;
+}
+
+.track {
+  --gap: 16px;
+  position: relative;
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  cursor: grab;
+  padding-block: 4px;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.track:active {
+  cursor: grabbing;
+}
+
+.track img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.slide {
+  flex: 0 0 84%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.dots,
+.arrows {
+  display: flex;
+  align-items: center;
+}
+
+.arrows {
+  gap: 8px;
+  margin-left: auto;
+}
+
+.dot {
+  width: 28px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(var(--line), var(--line)) center / 18px 2px no-repeat;
+  cursor: pointer;
+}
+
+.dot[aria-current] {
+  background-image: linear-gradient(var(--green), var(--green));
+}
+
+.arrow,
+.toggle {
+  min-width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--green);
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.toggle {
+  padding-inline: 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.arrow:hover,
+.toggle:hover {
+  background: var(--green);
+  color: var(--cream);
+}
+
+@media (min-width: 768px) {
+  .carousel {
+    margin-top: 37px;
+  }
+
+  .track {
+    --gap: clamp(17px, 1.9vw - 3px, 25px);
+  }
+
+  .slide {
+    flex-basis: calc((100% - var(--gap)) / 2);
+  }
+}
+
+@media (min-width: 1024px) {
+  .slide {
+    flex-basis: calc((100% - 2 * var(--gap)) / 3);
+  }
+}
