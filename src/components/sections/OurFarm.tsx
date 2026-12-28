@@ -8,7 +8,7 @@ export function OurFarm() {
     <section id={sections.farm} className={styles.section} aria-labelledby="farm-title" data-section>
       <Picture photo={photos.farm} sizes="(max-width: 767px) 260vw, 100vw" parallax className={styles.media} />
       <div className={styles.scrim} />
-      <div className={`container ${styles.copy}`}>
+      <div className={`container ${styles.copy}`} data-steps>
         <ChapterLabel className={styles.label}>02 / OUR FARM</ChapterLabel>
         <SectionHeading id="farm-title" first="Every Great Coffee" second="Starts at the Farm." className={styles.title} />
         <p className={styles.text}>

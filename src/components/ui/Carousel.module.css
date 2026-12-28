@@ -9,7 +9,6 @@
   gap: var(--gap);
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
   scrollbar-width: none;
   cursor: grab;
   padding-block: 4px;
@@ -31,7 +30,6 @@
 .slide {
   flex: 0 0 84%;
   min-width: 0;
-  scroll-snap-align: start;
 }
 
 .controls {

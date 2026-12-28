@@ -5,27 +5,39 @@ import styles from './Carousel.module.css'
 
 type Props = { label: string; blocked?: boolean; children: ReactNode }
 
+/** Salinan kedua tetap bisa diklik, tetapi dilewati keyboard dan pembaca layar. */
+const skipTab = (node: HTMLLIElement | null) => node?.querySelectorAll('button, a').forEach((el) => el.setAttribute('tabindex', '-1'))
+
 export function Carousel({ label, blocked = false, children }: Props) {
-  const { track, index, pages, goTo, paused, setPaused, reduced, trackProps, rootProps } = useCarousel(blocked)
-  const total = Children.count(children)
+  const slides = Children.toArray(children)
+  const total = slides.length
+  const { track, index, move, goTo, paused, setPaused, reduced, trackProps, rootProps } = useCarousel(total, blocked)
 
   return (
-    <div className={styles.carousel} role="region" aria-roledescription="carousel" aria-label={label} {...rootProps}>
-      <ul ref={track} className={styles.track} data-stagger {...trackProps}>
-        {Children.map(children, (child, i) => (
-          <li className={styles.slide} aria-label={`${i + 1} of ${total}`} data-stagger-item>
-            {child}
-          </li>
-        ))}
+    <div className={styles.carousel} role="region" aria-roledescription="carousel" aria-label={label} data-reveal="up" {...rootProps}>
+      <ul ref={track} className={styles.track} {...trackProps}>
+        {[0, 1].map((copy) =>
+          slides.map((slide, i) => (
+            <li
+              key={`${copy}-${i}`}
+              ref={copy ? skipTab : undefined}
+              className={styles.slide}
+              aria-label={`${i + 1} of ${total}`}
+              aria-hidden={copy ? true : undefined}
+            >
+              {slide}
+            </li>
+          )),
+        )}
       </ul>
       <div className={styles.controls}>
         <div className={styles.dots}>
-          {Array.from({ length: pages }, (_, i) => (
+          {slides.map((_, i) => (
             <button
               key={i}
               type="button"
               className={styles.dot}
-              aria-label={`Go to position ${i + 1} of ${pages}`}
+              aria-label={`Go to coffee ${i + 1} of ${total}`}
               aria-current={i === index ? 'true' : undefined}
               onClick={() => goTo(i)}
             />
@@ -37,10 +49,10 @@ export function Carousel({ label, blocked = false, children }: Props) {
               {paused ? 'Play' : 'Pause'}
             </button>
           )}
-          <button type="button" className={styles.arrow} aria-label="Previous" onClick={() => goTo(index - 1)}>
+          <button type="button" className={styles.arrow} aria-label="Previous" onClick={() => move(-1)}>
             ←
           </button>
-          <button type="button" className={styles.arrow} aria-label="Next" onClick={() => goTo(index + 1)}>
+          <button type="button" className={styles.arrow} aria-label="Next" onClick={() => move(1)}>
             →
           </button>
         </div>

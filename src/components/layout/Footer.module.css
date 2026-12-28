@@ -74,6 +74,13 @@
   cursor: pointer;
 }
 
+/* Ruang untuk tab bar bawah di ponsel */
+@media (max-width: 767px) {
+  .footer {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 @media (min-width: 768px) {
   .inner {
     padding-block: 45px 38px;

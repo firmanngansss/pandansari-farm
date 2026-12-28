@@ -36,8 +36,19 @@ export function usePageAnimations(scope: RefObject<HTMLElement | null>) {
           })
           gsap.from(q('[data-hero-media]'), { scale: 1.08, duration: 2.4, ease: 'power2.out' })
 
-          q('[data-reveal="up"]').forEach((el: Element) => {
-            gsap.from(el, { autoAlpha: 0, y: 24, duration: 0.8, ease: 'power2.out', scrollTrigger: once(el) })
+          // Muncul bertahap: elemen yang masuk bersamaan diberi stagger
+          const items = new Set<Element>([
+            ...q('[data-reveal="up"]'),
+            ...q('[data-stagger-item]'),
+            ...q('[data-steps]').flatMap((box: Element) => [...box.children]),
+          ])
+          const targets = [...items]
+          gsap.set(targets, { opacity: 0, y: desktop ? 36 : 24 })
+          ScrollTrigger.batch(targets, {
+            start: 'top 88%',
+            once: true,
+            onEnter: (batch) =>
+              gsap.to(batch, { opacity: 1, y: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out', overwrite: true }),
           })
 
           q('[data-reveal="clip"]').forEach((el: Element) => {
@@ -50,34 +61,27 @@ export function usePageAnimations(scope: RefObject<HTMLElement | null>) {
             })
           })
 
-          if (desktop) {
-            // Parallax ringan; foto diperbesar sedikit agar tepinya tidak terlihat
-            q('[data-parallax]').forEach((el: Element) => {
-              gsap.fromTo(
-                el,
-                { yPercent: -5, scale: 1.12 },
-                {
-                  yPercent: 5,
-                  scale: 1.12,
-                  ease: 'none',
-                  scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true },
-                },
-              )
-            })
-            q('[data-stagger]').forEach((list: Element) => {
-              gsap.from(list.querySelectorAll('[data-stagger-item]'), {
-                autoAlpha: 0,
-                y: 32,
-                duration: 0.8,
-                stagger: 0.12,
-                ease: 'power2.out',
-                scrollTrigger: once(list),
-              })
-            })
-          } else {
-            q('[data-stagger-item]').forEach((el: Element) => {
-              gsap.from(el, { autoAlpha: 0, y: 24, duration: 0.6, scrollTrigger: once(el) })
-            })
+          // Parallax berlapis; di ponsel jaraknya diperkecil
+          const shift = desktop ? 7 : 4
+          q('[data-parallax]').forEach((el: Element) => {
+            gsap.fromTo(
+              el,
+              { yPercent: -shift, scale: 1 + (shift * 2 + 2) / 100 },
+              {
+                yPercent: shift,
+                scale: 1 + (shift * 2 + 2) / 100,
+                ease: 'none',
+                scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
+              },
+            )
+          })
+
+          // Hero: foto tertinggal, teks naik dan memudar lebih cepat
+          const hero = q('[data-hero]')[0]
+          if (hero) {
+            const scrollTrigger = { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6 }
+            gsap.to(q('[data-hero-media]'), { yPercent: desktop ? 18 : 10, ease: 'none', scrollTrigger })
+            gsap.to(q('[data-hero-content]'), { y: desktop ? -90 : -40, opacity: 0.2, ease: 'none', scrollTrigger })
           }
         },
       )

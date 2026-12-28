@@ -16,7 +16,7 @@ export function VisitUs() {
   return (
     <section id={sections.visit} className={styles.section} aria-labelledby="visit-title" data-section>
       <div className={`container ${styles.layout}`}>
-        <div className={styles.copy}>
+        <div className={styles.copy} data-steps>
           <ChapterLabel className={styles.label}>08 / VISIT US</ChapterLabel>
           <SectionHeading id="visit-title" first="Find Your Way" second="to Pandansari." className={styles.title} />
           <address className={styles.address} data-reveal="up">

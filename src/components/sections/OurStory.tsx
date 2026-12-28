@@ -9,12 +9,12 @@ export function OurStory() {
     <section id={sections.story} className={styles.section} aria-labelledby="story-title" data-section>
       <div className={`container ${styles.composition}`}>
         <figure className={styles.figure}>
-          <Picture photo={photos.grower} sizes="(max-width: 767px) 100vw, 620px" reveal="clip" className={styles.image} />
+          <Picture photo={photos.grower} sizes="(max-width: 767px) 100vw, 620px" reveal="clip" parallax className={styles.image} />
           <figcaption>
             <Caption left="FIG. 01" right="THE PEOPLE BEHIND COFFEE" />
           </figcaption>
         </figure>
-        <div className={styles.copy}>
+        <div className={styles.copy} data-steps>
           <ChapterLabel>01 / OUR STORY</ChapterLabel>
           <SectionHeading id="story-title" first="We Grow More" second="Than Coffee." className={styles.title} />
           <p className={styles.statement}>From Our Farm, Through Our Craft.</p>

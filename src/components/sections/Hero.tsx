@@ -5,13 +5,13 @@ import styles from './Hero.module.css'
 
 export function Hero() {
   return (
-    <section id={sections.home} className={styles.hero} data-section>
+    <section id={sections.home} className={styles.hero} data-section data-hero>
       <div className={styles.media} data-hero-media>
         {/* Ganti dengan <video> saat film tersedia */}
         <Picture photo={photos.hero} sizes="(max-width: 767px) 220vw, 100vw" priority className={styles.fill} />
       </div>
       <div className={styles.scrim} />
-      <div className={`container ${styles.story}`}>
+      <div className={`container ${styles.story}`} data-hero-content>
         <p className={styles.series} data-hero-item>
           THE FARM-TO-CUP EXPERIENCE
         </p>

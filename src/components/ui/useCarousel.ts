@@ -1,20 +1,23 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { PointerEvent, MouseEvent } from 'react'
+import type { MouseEvent, PointerEvent } from 'react'
 import { gsap } from 'gsap'
 
-const DELAY = 4500
+/** Kecepatan jalan otomatis, piksel per detik. */
+const SPEED = 40
+/** Jeda setelah swipe/roda, agar momentum selesai dulu. */
+const SETTLE = 1200
 const REDUCED = '(prefers-reduced-motion: reduce)'
 
 /**
- * Carousel di atas scroll horizontal bawaan: swipe sentuh tetap native,
- * ditambah drag mouse, tombol, indikator, dan autoplay.
+ * Jalur berisi dua salinan slide sehingga bisa berputar tanpa ujung.
+ * Swipe sentuh tetap scroll native; drag mouse, tombol, dan titik ditambahkan.
  */
-export function useCarousel(blocked: boolean) {
+export function useCarousel(count: number, blocked: boolean) {
   const track = useRef<HTMLUListElement>(null)
   const tween = useRef<gsap.core.Tween | null>(null)
   const drag = useRef({ active: false, moved: false, x: 0, left: 0 })
+  const holdUntil = useRef(0)
   const [index, setIndex] = useState(0)
-  const [pages, setPages] = useState(1)
   const [hover, setHover] = useState(false)
   const [focus, setFocus] = useState(false)
   const [touching, setTouching] = useState(false)
@@ -22,44 +25,57 @@ export function useCarousel(blocked: boolean) {
   const [paused, setPaused] = useState(false)
   const [reduced, setReduced] = useState(() => window.matchMedia(REDUCED).matches)
 
-  /** Posisi scroll tiap slide, tanpa duplikat di ujung kanan. */
-  const stops = useCallback(() => {
-    const el = track.current
-    if (!el || !el.children.length) return [0]
-    const max = el.scrollWidth - el.clientWidth
-    const first = (el.children[0] as HTMLElement).offsetLeft
-    const all = [...el.children].map((child) => Math.min((child as HTMLElement).offsetLeft - first, max))
-    return all.filter((value, i) => i === 0 || value - all[i - 1] > 2)
-  }, [])
+  /** Jarak antar slide dan panjang satu putaran. */
+  const measure = useCallback(() => {
+    const items = track.current!.children as HTMLCollectionOf<HTMLElement>
+    const loop = items[count].offsetLeft - items[0].offsetLeft
+    return { loop, step: loop / count }
+  }, [count])
 
-  const nearest = useCallback(() => {
-    const left = track.current?.scrollLeft ?? 0
-    return stops().reduce((best, value, i, all) => (Math.abs(value - left) < Math.abs(all[best] - left) ? i : best), 0)
-  }, [stops])
+  /** Pindah diam-diam ke salinan kembarannya saat mencapai ujung. */
+  const wrap = useCallback(() => {
+    const el = track.current!
+    const { loop } = measure()
+    const shift = el.scrollLeft < 1 ? loop : el.scrollLeft > loop + 1 ? -loop : 0
+    if (!shift) return
+    el.scrollLeft += shift
+    drag.current.left += shift
+  }, [measure])
 
   const stop = useCallback(() => {
     tween.current?.kill()
     tween.current = null
-    if (track.current) track.current.style.scrollSnapType = ''
   }, [])
 
-  const goTo = useCallback(
-    (target: number) => {
-      const el = track.current
-      if (!el) return
-      const all = stops()
-      const next = (target + all.length) % all.length
+  const tweenTo = useCallback(
+    (left: number) => {
+      const el = track.current!
       stop()
-      setIndex(next)
       if (reduced) {
-        el.scrollLeft = all[next]
+        el.scrollLeft = left
         return
       }
-      el.style.scrollSnapType = 'none'
-      tween.current = gsap.to(el, { scrollLeft: all[next], duration: 1.1, ease: 'power2.inOut', onComplete: stop })
+      tween.current = gsap.to(el, { scrollLeft: left, duration: 0.8, ease: 'power2.inOut', onComplete: stop })
     },
-    [reduced, stop, stops],
+    [reduced, stop],
   )
+
+  const move = (direction: 1 | -1) => {
+    const el = track.current!
+    const { loop, step } = measure()
+    stop()
+    let current = Math.round(el.scrollLeft / step)
+    if (direction < 0 && current <= 0) {
+      el.scrollLeft += loop
+      current += count
+    } else if (direction > 0 && current >= count) {
+      el.scrollLeft -= loop
+      current -= count
+    }
+    tweenTo((current + direction) * step)
+  }
+
+  const goTo = (target: number) => tweenTo(target * measure().step)
 
   useEffect(() => {
     const el = track.current
@@ -67,13 +83,11 @@ export function useCarousel(blocked: boolean) {
     const media = window.matchMedia(REDUCED)
     const onMotion = () => setReduced(media.matches)
     const onScroll = () => {
-      if (!tween.current) setIndex(nearest())
+      if (!tween.current) wrap()
+      setIndex(Math.round(el.scrollLeft / measure().step) % count)
     }
-    const resize = new ResizeObserver(() => {
-      setPages(stops().length)
-      setIndex(nearest())
-    })
-    const seen = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.4 })
+    const resize = new ResizeObserver(() => wrap())
+    const seen = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.2 })
     resize.observe(el)
     seen.observe(el)
     el.addEventListener('scroll', onScroll, { passive: true })
@@ -85,23 +99,37 @@ export function useCarousel(blocked: boolean) {
       media.removeEventListener('change', onMotion)
       stop()
     }
-  }, [nearest, stop, stops])
+  }, [count, measure, stop, wrap])
 
-  const playing = !reduced && !paused && !hover && !focus && !touching && !blocked && visible && pages > 1
+  const playing = !reduced && !paused && !hover && !focus && !touching && !blocked && visible
 
   useEffect(() => {
     if (!playing) return
-    const timer = window.setInterval(() => {
-      if (!document.hidden) goTo(nearest() + 1)
-    }, DELAY)
-    return () => window.clearInterval(timer)
-  }, [playing, goTo, nearest])
+    const el = track.current!
+    // Posisi pecahan disimpan sendiri karena scrollLeft dibulatkan browser
+    let position = el.scrollLeft
+    const tick = (_time: number, delta: number) => {
+      if (tween.current || drag.current.active || performance.now() < holdUntil.current) {
+        position = el.scrollLeft
+        return
+      }
+      if (Math.abs(el.scrollLeft - position) > 2) position = el.scrollLeft
+      position += (SPEED * Math.min(delta, 50)) / 1000
+      const { loop } = measure()
+      if (position > loop) position -= loop
+      el.scrollLeft = position
+    }
+    gsap.ticker.add(tick)
+    return () => gsap.ticker.remove(tick)
+  }, [playing, measure])
+
+  const hold = () => {
+    stop()
+    holdUntil.current = performance.now() + SETTLE
+  }
 
   const endDrag = () => {
-    const state = drag.current
-    if (!state.active) return
-    state.active = false
-    if (state.moved) goTo(nearest())
+    drag.current.active = false
   }
 
   const trackProps = {
@@ -118,7 +146,6 @@ export function useCarousel(blocked: boolean) {
       if (!state.moved) {
         state.moved = true
         track.current!.setPointerCapture(event.pointerId)
-        track.current!.style.scrollSnapType = 'none'
       }
       track.current!.scrollLeft = state.left - delta
     },
@@ -129,9 +156,15 @@ export function useCarousel(blocked: boolean) {
       stop()
       setTouching(true)
     },
-    onTouchEnd: () => setTouching(false),
-    onTouchCancel: () => setTouching(false),
-    onWheel: stop,
+    onTouchEnd: () => {
+      hold()
+      setTouching(false)
+    },
+    onTouchCancel: () => {
+      hold()
+      setTouching(false)
+    },
+    onWheel: hold,
     // Klik yang berasal dari drag tidak boleh membuka apa pun
     onClickCapture: (event: MouseEvent) => {
       if (!drag.current.moved) return
@@ -148,5 +181,5 @@ export function useCarousel(blocked: boolean) {
     onBlur: () => setFocus(false),
   }
 
-  return { track, index, pages, goTo, paused, setPaused, reduced, trackProps, rootProps }
+  return { track, index, move, goTo, paused, setPaused, reduced, trackProps, rootProps }
 }

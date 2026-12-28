@@ -1,44 +1,47 @@
 .header {
-  position: absolute;
-  inset: 0 0 auto;
+  position: fixed;
+  inset: 12px 0 auto;
   z-index: 20;
   color: var(--cream);
+  pointer-events: none;
 }
 
-.bar {
-  position: relative;
+.header > * {
+  pointer-events: auto;
+}
+
+/* Floating pill */
+.pill {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 84px;
+  width: min(calc(100% - 24px), calc(var(--content-max) + 48px));
+  height: 60px;
+  margin-inline: auto;
+  padding-inline: 22px 10px;
+  border: 1px solid rgb(243 239 229 / 0.24);
+  border-radius: 999px;
+  background: rgb(20 46 35 / 0.38);
+  backdrop-filter: blur(12px);
+  transition: background-color 0.35s, box-shadow 0.35s, translate 0.35s, visibility 0.35s;
 }
 
-.bar::after {
-  content: '';
-  position: absolute;
-  left: var(--gutter);
-  right: var(--gutter);
-  bottom: -1px;
-  height: 1px;
-  background: rgb(243 239 229 / 0.34);
-}
-
-.stuck {
-  position: fixed;
+.stuck .pill {
   background: rgb(24 59 44 / 0.94);
-  backdrop-filter: blur(8px);
-  animation: drop 0.35s ease-out;
+  box-shadow: 0 10px 30px rgb(12 30 22 / 0.25);
 }
 
-@keyframes drop {
-  from {
-    translate: 0 -100%;
+/* Di ponsel, setelah hero navigasi berpindah ke tab bar bawah */
+@media (max-width: 767px) {
+  .stuck .pill {
+    translate: 0 -100px;
+    visibility: hidden;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .stuck {
-    animation: none;
+  .pill {
+    transition: none;
   }
 }
 
@@ -55,7 +58,7 @@
 .nav a {
   display: flex;
   align-items: center;
-  min-height: 38px;
+  min-height: 40px;
   font-size: 13px;
   font-weight: 500;
   position: relative;
@@ -78,8 +81,9 @@
 }
 
 .nav a.contact {
-  padding-inline: 14px;
+  padding-inline: 18px;
   border: 1px solid rgb(243 239 229 / 0.58);
+  border-radius: 999px;
 }
 
 .group {
@@ -117,6 +121,8 @@
   background: var(--green-deep);
   color: var(--cream);
   border: 1px solid rgb(243 239 229 / 0.24);
+  border-radius: 18px;
+  translate: 0 10px;
 }
 
 .nav .submenu a {
@@ -124,7 +130,6 @@
   white-space: nowrap;
 }
 
-.menuButton,
 .closeButton {
   display: flex;
   align-items: center;
@@ -216,7 +221,4 @@
     display: block;
   }
 
-  .menuButton {
-    display: none;
-  }
 }

@@ -7,7 +7,7 @@ type Props = { label: string; id: string; first: string; second: string; text: s
 export function SectionIntro({ label, id, first, second, text }: Props) {
   return (
     <div className={styles.intro}>
-      <div className={styles.title}>
+      <div className={styles.title} data-steps>
         <ChapterLabel>{label}</ChapterLabel>
         <SectionHeading id={id} first={first} second={second} className={styles.heading} />
       </div>
