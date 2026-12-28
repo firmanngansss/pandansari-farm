@@ -14,7 +14,7 @@ export function VisitUs() {
   const [active, setActive] = useState(false)
 
   return (
-    <section id={sections.visit} className={styles.section} aria-labelledby="visit-title" data-section>
+    <section id={sections.visit} className={styles.section} aria-labelledby="visit-title" data-section data-sheet="dark">
       <div className={`container ${styles.layout}`}>
         <div className={styles.copy} data-steps>
           <ChapterLabel className={styles.label}>08 / VISIT US</ChapterLabel>

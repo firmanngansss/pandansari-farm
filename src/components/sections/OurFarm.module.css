@@ -1,6 +1,6 @@
 .section {
   position: relative;
-  min-height: var(--h-farm);
+  min-height: calc(var(--h-farm) + var(--sheet));
   overflow: hidden;
   background: var(--green);
   color: var(--cream);
@@ -48,7 +48,7 @@
 .captionWrap {
   position: absolute;
   left: 50%;
-  bottom: 29px;
+  bottom: calc(29px + var(--sheet));
   translate: -50% 0;
 }
 

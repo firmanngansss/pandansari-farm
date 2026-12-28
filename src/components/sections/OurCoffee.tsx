@@ -11,7 +11,7 @@ export function OurCoffee() {
   const [selected, setSelected] = useState<Product | null>(null)
 
   return (
-    <section id={sections.coffee} className={styles.coffee} aria-labelledby="coffee-title" data-section>
+    <section id={sections.coffee} className={styles.coffee} aria-labelledby="coffee-title" data-section data-sheet="light">
       <div className="container">
         <SectionIntro
           label="05 / OUR COFFEE"

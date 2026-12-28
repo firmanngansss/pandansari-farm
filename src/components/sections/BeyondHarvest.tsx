@@ -5,7 +5,7 @@ import styles from './Sections.module.css'
 
 export function BeyondHarvest() {
   return (
-    <section id={sections.beyond} className={styles.beyond} aria-labelledby="beyond-title" data-section>
+    <section id={sections.beyond} className={styles.beyond} aria-labelledby="beyond-title" data-section data-sheet="dark">
       <div className="container">
         <div className={styles.marker}>
           <ChapterLabel>04 / BEYOND THE HARVEST</ChapterLabel>

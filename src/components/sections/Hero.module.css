@@ -2,7 +2,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: var(--h-hero);
+  min-height: calc(var(--h-hero) + var(--sheet));
   overflow: hidden;
   background: var(--green);
   color: var(--cream);
@@ -81,7 +81,7 @@
 .index {
   position: absolute;
   left: 50%;
-  bottom: 24px;
+  bottom: calc(24px + var(--sheet));
   translate: -50% 0;
 }
 

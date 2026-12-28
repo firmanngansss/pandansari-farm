@@ -91,6 +91,38 @@ em {
   white-space: nowrap;
 }
 
+/* Efek lembaran: section berganti warna naik menimpa section sebelumnya */
+:root {
+  --sheet: 48px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --sheet: 96px;
+  }
+}
+
+[data-sheet] {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(-1 * var(--sheet));
+  border-radius: var(--sheet) var(--sheet) 0 0;
+  overflow: clip;
+  box-shadow: 0 -12px 32px rgb(12 30 22 / 0.16);
+}
+
+[data-sheet='light'] {
+  background: var(--cream);
+}
+
+/* Ruang tambahan agar isi section di bawahnya tidak tertutup */
+[data-section]:has(+ [data-sheet])::after {
+  content: '';
+  display: block;
+  height: var(--sheet);
+  flex-shrink: 0;
+}
+
 /* Lenis */
 html.lenis,
 html.lenis body {

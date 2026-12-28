@@ -5,7 +5,7 @@ import styles from './OurFarm.module.css'
 
 export function OurFarm() {
   return (
-    <section id={sections.farm} className={styles.section} aria-labelledby="farm-title" data-section>
+    <section id={sections.farm} className={styles.section} aria-labelledby="farm-title" data-section data-sheet="dark">
       <Picture photo={photos.farm} sizes="(max-width: 767px) 260vw, 100vw" parallax className={styles.media} />
       <div className={styles.scrim} />
       <div className={`container ${styles.copy}`} data-steps>

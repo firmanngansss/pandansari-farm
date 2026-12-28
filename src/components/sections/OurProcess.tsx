@@ -5,7 +5,7 @@ import styles from './Sections.module.css'
 
 export function OurProcess() {
   return (
-    <section id={sections.process} className={styles.process} aria-labelledby="process-title" data-section>
+    <section id={sections.process} className={styles.process} aria-labelledby="process-title" data-section data-sheet="light">
       <div className="container">
         <div className={styles.chapter}>
           <div className={styles.chapterTitle}>
