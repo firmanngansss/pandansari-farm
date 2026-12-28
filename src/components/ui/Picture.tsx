@@ -12,7 +12,7 @@ type Props = {
   priority?: boolean
   className?: string
   /** Menandai wadah untuk animasi, mis. data-reveal */
-  reveal?: 'clip'
+  reveal?: 'bloom'
   parallax?: boolean
   decorative?: boolean
 }

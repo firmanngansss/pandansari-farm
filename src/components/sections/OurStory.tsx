@@ -9,7 +9,7 @@ export function OurStory() {
     <section id={sections.story} className={styles.section} aria-labelledby="story-title" data-section data-sheet="light">
       <div className={`container ${styles.composition}`}>
         <figure className={styles.figure}>
-          <Picture photo={photos.grower} sizes="(max-width: 767px) 100vw, 620px" reveal="clip" parallax className={styles.image} />
+          <Picture photo={photos.grower} sizes="(max-width: 767px) 100vw, 620px" reveal="bloom" parallax className={styles.image} />
           <figcaption>
             <Caption left="FIG. 01" right="THE PEOPLE BEHIND COFFEE" />
           </figcaption>

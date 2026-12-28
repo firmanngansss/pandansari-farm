@@ -105,3 +105,16 @@
     min-height: 480px;
   }
 }
+
+.dialog {
+  border-radius: var(--radius-photo);
+}
+
+.body .image {
+  border-radius: 0;
+}
+
+.close,
+.visit {
+  border-radius: var(--radius-pill);
+}

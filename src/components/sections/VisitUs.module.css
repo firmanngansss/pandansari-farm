@@ -90,3 +90,13 @@
     height: 440px;
   }
 }
+
+.map {
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--radius-photo);
+}
+
+.activate span {
+  border-radius: var(--radius-pill);
+}

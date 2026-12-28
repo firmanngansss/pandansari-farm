@@ -222,3 +222,8 @@
   }
 
 }
+
+.closeButton {
+  border-radius: var(--radius-pill);
+  padding-inline: 16px;
+}

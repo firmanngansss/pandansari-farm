@@ -13,7 +13,7 @@ export function BeyondHarvest() {
         </div>
         <div className={styles.spread}>
           <figure className={styles.study}>
-            <Picture photo={photos.study} sizes="(max-width: 767px) 100vw, 680px" reveal="clip" parallax className={styles.studyImage} />
+            <Picture photo={photos.study} sizes="(max-width: 767px) 100vw, 680px" reveal="bloom" parallax className={styles.studyImage} />
             <figcaption>
               <Caption left="FIG. 07" right="A STUDY IN PROCESS" className={styles.studyCaption} />
             </figcaption>

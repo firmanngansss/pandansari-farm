@@ -143,3 +143,8 @@
     letter-spacing: -4.5px;
   }
 }
+
+/* Foto selebar layar tidak dibulatkan */
+.media .fill {
+  border-radius: 0;
+}

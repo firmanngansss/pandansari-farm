@@ -24,7 +24,7 @@ export function usePageAnimations(scope: RefObject<HTMLElement | null>) {
           if (!motion) return
 
           const q = gsap.utils.selector(scope)
-          const once = (trigger: Element) => ({ trigger, start: 'top 85%', once: true })
+          const once = (trigger: Element) => ({ trigger, start: 'top 90%', once: true })
 
           // Hero: baris judul muncul, foto zoom-out pelan
           gsap.from(q('[data-hero-item]'), {
@@ -51,12 +51,14 @@ export function usePageAnimations(scope: RefObject<HTMLElement | null>) {
               gsap.to(batch, { opacity: 1, y: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out', overwrite: true }),
           })
 
-          q('[data-reveal="clip"]').forEach((el: Element) => {
+          // Foto "mekar": naik pelan sambil membesar dan memudar masuk
+          q('[data-reveal="bloom"]').forEach((el: Element) => {
             gsap.from(el, {
-              ...(desktop ? { clipPath: 'inset(0% 0% 100% 0%)' } : { autoAlpha: 0 }),
-              duration: desktop ? 1.1 : 0.7,
-              ease: 'power3.out',
-              clearProps: 'clipPath',
+              opacity: 0,
+              y: desktop ? 56 : 32,
+              scale: 0.94,
+              duration: 1.4,
+              ease: 'expo.out',
               scrollTrigger: once(el),
             })
           })

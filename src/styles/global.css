@@ -93,11 +93,14 @@ em {
 
 /* Efek lembaran: section berganti warna naik menimpa section sebelumnya */
 :root {
+  --radius-photo: 16px;
+  --radius-pill: 999px;
   --sheet: 48px;
 }
 
 @media (min-width: 768px) {
   :root {
+    --radius-photo: 24px;
     --sheet: 96px;
   }
 }

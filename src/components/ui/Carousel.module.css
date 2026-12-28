@@ -109,3 +109,8 @@
     flex-basis: calc((100% - 2 * var(--gap)) / 3);
   }
 }
+
+.arrow,
+.toggle {
+  border-radius: var(--radius-pill);
+}

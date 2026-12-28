@@ -74,3 +74,8 @@
     gap: 16px;
   }
 }
+
+/* Foto selebar layar tidak dibulatkan */
+.section .media {
+  border-radius: 0;
+}
