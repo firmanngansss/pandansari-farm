@@ -1,7 +1,7 @@
 .section {
   position: relative;
   min-height: calc(var(--h-farm) + var(--sheet));
-  overflow: hidden;
+  overflow: clip;
   background: var(--green);
   color: var(--cream);
 }

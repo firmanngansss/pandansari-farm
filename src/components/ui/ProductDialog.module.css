@@ -84,17 +84,6 @@
   color: var(--olive);
 }
 
-.visit {
-  min-height: 45px;
-  padding-inline: 19px;
-  border: 0;
-  background: var(--green);
-  color: var(--cream);
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
 @media (min-width: 768px) {
   .body {
     grid-template-columns: 1fr 1fr;
@@ -114,7 +103,6 @@
   border-radius: 0;
 }
 
-.close,
-.visit {
+.close {
   border-radius: var(--radius-pill);
 }

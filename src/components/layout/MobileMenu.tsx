@@ -1,13 +1,16 @@
+import { useLang } from '../../i18n/context'
 import { useEffect, useRef } from 'react'
 import type { MouseEvent } from 'react'
 import { navLinks } from '../../content/site'
 import { lockScroll, scrollToSection, unlockScroll } from '../../animations/scroll'
+import { LanguageToggle } from '../ui/LanguageToggle'
 import { BrandMark } from '../ui/BrandMark'
 import styles from './Header.module.css'
 
 /** <dialog> bawaan browser sudah memberi focus trap dan tombol Escape. */
 export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
+  const { t } = useLang()
 
   useEffect(() => {
     const dialog = ref.current
@@ -36,24 +39,25 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
       <div className={styles.drawerHeader}>
         <BrandMark />
         <button type="button" className={styles.closeButton} onClick={onClose} autoFocus>
-          Close <span aria-hidden="true">×</span>
+          {t({ id: 'Tutup', en: 'Close' })} <span aria-hidden="true">×</span>
         </button>
       </div>
-      <nav aria-label="Menu mobile">
+      <nav aria-label={t({ id: 'Menu ponsel', en: 'Mobile menu' })}>
         <ul className={styles.destinations}>
           {navLinks.map(({ id, label }, index) => (
             <li key={id}>
               <a href={`#${id}`} onClick={(event) => go(event, id)}>
                 <span aria-hidden="true">0{index + 1}</span>
-                {label}
+                {t(label)}
               </a>
             </li>
           ))}
         </ul>
       </nav>
+      <LanguageToggle className={styles.drawerLang} />
       <div className={styles.signature}>
         <p>PANDANSARI FARM</p>
-        <p>From Our Farm, Through Our Craft.</p>
+        <p>{t({ id: 'Dari Kebun Kami, Lewat Tangan Kami.', en: 'From Our Farm, Through Our Craft.' })}</p>
       </div>
     </dialog>
   )

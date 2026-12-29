@@ -19,6 +19,7 @@
   height: 60px;
   margin-inline: auto;
   padding-inline: 22px 10px;
+  gap: 12px;
   border: 1px solid rgb(243 239 229 / 0.24);
   border-radius: 999px;
   background: rgb(20 46 35 / 0.38);
@@ -27,7 +28,9 @@
 }
 
 .stuck .pill {
-  background: rgb(24 59 44 / 0.94);
+  background: rgb(24 59 44 / 0.96);
+  /* Hampir pekat: blur tidak terlihat, hanya membebani */
+  backdrop-filter: none;
   box-shadow: 0 10px 30px rgb(12 30 22 / 0.25);
 }
 
@@ -226,4 +229,44 @@
 .closeButton {
   border-radius: var(--radius-pill);
   padding-inline: 16px;
+}
+
+.end {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.drawerLang {
+  align-self: flex-start;
+  margin-top: 20px;
+}
+
+.nav a,
+.groupButton {
+  white-space: nowrap;
+}
+
+/* Tablet: menu dirapatkan agar label Indonesia tetap satu baris */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .pill {
+    padding-left: 14px;
+  }
+
+  .list {
+    gap: 10px;
+  }
+
+  .nav a,
+  .groupButton {
+    font-size: 12px;
+  }
+
+  .nav a.contact {
+    padding-inline: 10px;
+  }
+
+  .end {
+    gap: 8px;
+  }
 }

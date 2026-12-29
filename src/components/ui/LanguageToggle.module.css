@@ -1,0 +1,26 @@
+.toggle {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 3px;
+  border: 1px solid rgb(243 239 229 / 0.4);
+  border-radius: 999px;
+}
+
+.toggle button {
+  min-width: 36px;
+  min-height: 34px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--cream);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.toggle button[aria-pressed='true'] {
+  background: var(--lime);
+  color: var(--ink-button);
+}

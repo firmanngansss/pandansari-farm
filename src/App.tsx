@@ -1,3 +1,4 @@
+import { useLang } from './i18n/context'
 import { useRef } from 'react'
 import { usePageAnimations } from './animations/usePageAnimations'
 import { useSmoothScroll } from './animations/useSmoothScroll'
@@ -16,13 +17,14 @@ import { VisitUs } from './components/sections/VisitUs'
 
 export default function App() {
   const main = useRef<HTMLElement>(null)
+  const { t } = useLang()
   useSmoothScroll()
   usePageAnimations(main)
 
   return (
     <>
       <a className="skip-link" href="#main">
-        Skip to content
+        {t({ id: 'Langsung ke konten', en: 'Skip to content' })}
       </a>
       <Header />
       <main id="main" ref={main}>

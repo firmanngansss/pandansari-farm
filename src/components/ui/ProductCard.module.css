@@ -71,6 +71,32 @@
   transition: transform 0.7s ease;
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-top: auto;
+}
+
+.order {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding-inline: 16px;
+  border: 1px solid var(--green);
+  border-radius: var(--radius-pill);
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.order:hover {
+  background: var(--green);
+  color: var(--cream);
+}
+
 @media (hover: hover) {
   .card:hover .image img {
     transform: scale(1.04);

@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react'
 import { useHeaderState } from '../../animations/useHeaderState'
+import { LanguageToggle } from '../ui/LanguageToggle'
 import { BrandMark } from '../ui/BrandMark'
 import { DesktopNav } from './DesktopNav'
 import { MobileMenu } from './MobileMenu'
@@ -15,7 +16,10 @@ export function Header() {
     <header className={`${styles.header} ${stuck ? styles.stuck : ''}`}>
       <div className={styles.pill}>
         <BrandMark />
-        <DesktopNav active={active} />
+        <div className={styles.end}>
+          <DesktopNav active={active} />
+          <LanguageToggle />
+        </div>
       </div>
       <TabBar active={active} menuOpen={menuOpen} onMenu={() => setMenuOpen(true)} />
       <MobileMenu open={menuOpen} onClose={close} />

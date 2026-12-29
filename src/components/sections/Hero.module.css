@@ -3,7 +3,7 @@
   display: flex;
   flex-direction: column;
   min-height: calc(var(--h-hero) + var(--sheet));
-  overflow: hidden;
+  overflow: clip;
   background: var(--green);
   color: var(--cream);
 }
@@ -147,4 +147,11 @@
 /* Foto selebar layar tidak dibulatkan */
 .media .fill {
   border-radius: 0;
+}
+
+/* Ponsel pendek: baris ini tertutup tab bar, jadi disembunyikan */
+@media (max-width: 767px) and (max-height: 760px) {
+  .index {
+    display: none;
+  }
 }

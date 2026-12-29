@@ -1,0 +1,78 @@
+/*
+ * Parallax lewat CSS scroll timeline: dijalankan browser seirama dengan gulir,
+ * tanpa JavaScript. Browser yang belum mendukung menampilkan foto diam.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    [data-parallax-frame] {
+      view-timeline: --frame block;
+    }
+
+    [data-parallax] {
+      --shift: 4%;
+      --zoom: 1.1;
+      will-change: translate;
+      scale: var(--zoom);
+      animation: parallax linear both;
+      animation-timeline: --frame;
+      animation-range: cover;
+    }
+
+    [data-hero] {
+      view-timeline: --hero block;
+    }
+
+    /* translate dipakai agar tidak menimpa animasi pembuka GSAP (transform) */
+    [data-hero-media] {
+      --drop: 10%;
+      will-change: translate;
+      animation: hero-media linear both;
+      animation-timeline: --hero;
+      animation-range: exit-crossing;
+    }
+
+    [data-hero-content] {
+      --rise: -40px;
+      animation: hero-content linear both;
+      animation-timeline: --hero;
+      animation-range: exit-crossing;
+    }
+
+    @media (min-width: 768px) {
+      [data-parallax] {
+        --shift: 7%;
+        --zoom: 1.16;
+      }
+
+      [data-hero-media] {
+        --drop: 18%;
+      }
+
+      [data-hero-content] {
+        --rise: -90px;
+      }
+    }
+  }
+}
+
+@keyframes parallax {
+  from {
+    translate: 0 calc(var(--shift) * -1);
+  }
+  to {
+    translate: 0 var(--shift);
+  }
+}
+
+@keyframes hero-media {
+  to {
+    translate: 0 var(--drop);
+  }
+}
+
+@keyframes hero-content {
+  to {
+    translate: 0 var(--rise);
+    opacity: 0.2;
+  }
+}

@@ -1,13 +1,16 @@
+import { useLang } from '../../i18n/context'
 import { useEffect, useRef } from 'react'
-import { externalLinks, sections } from '../../content/site'
+import { orderLink } from '../../content/site'
+import { orderMessage } from '../../content/order'
 import type { Product } from '../../content/site'
-import { lockScroll, scrollToSection, unlockScroll } from '../../animations/scroll'
+import { lockScroll, unlockScroll } from '../../animations/scroll'
 import { Button } from './Button'
 import { Picture } from './Picture'
 import styles from './ProductDialog.module.css'
 
 export function ProductDialog({ product, onClose }: { product: Product | null; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
+  const { t } = useLang()
 
   useEffect(() => {
     const dialog = ref.current
@@ -19,11 +22,6 @@ export function ProductDialog({ product, onClose }: { product: Product | null; o
       unlockScroll()
     }
   }, [product])
-
-  const visit = () => {
-    onClose()
-    setTimeout(() => scrollToSection(sections.visit), 0)
-  }
 
   return (
     <dialog
@@ -39,34 +37,31 @@ export function ProductDialog({ product, onClose }: { product: Product | null; o
           <Picture photo={product.photo} sizes="(max-width: 767px) 90vw, 360px" className={styles.image} />
           <div className={styles.copy}>
             <button type="button" className={styles.close} onClick={onClose} autoFocus>
-              Close ×
+              {t({ id: 'Tutup', en: 'Close' })} ×
             </button>
-            <p className={styles.status}>CONCEPT PRODUCT — TO BE CONFIRMED BY OWNER</p>
+            <p className={styles.status}>{t({ id: 'PRODUK KONSEP — MENUNGGU KONFIRMASI OWNER', en: 'CONCEPT PRODUCT — TO BE CONFIRMED BY OWNER' })}</p>
             <h3 id="product-dialog-title" className={styles.name}>
               {product.name}
             </h3>
-            <p>{product.description}</p>
+            <p>{t(product.description)}</p>
             <dl className={styles.facts}>
-              <dt>Variety</dt>
-              <dd>{product.variety}</dd>
-              <dt>Size</dt>
-              <dd>{product.weight}</dd>
-              <dt>Price</dt>
-              <dd>To be confirmed</dd>
+              <dt>{t({ id: 'Jenis', en: 'Variety' })}</dt>
+              <dd>{t(product.variety)}</dd>
+              <dt>{t({ id: 'Ukuran', en: 'Size' })}</dt>
+              <dd>{t(product.weight)}</dd>
+              <dt>{t({ id: 'Harga', en: 'Price' })}</dt>
+              <dd>{t({ id: 'Menunggu konfirmasi', en: 'To be confirmed' })}</dd>
             </dl>
             <div className={styles.actions}>
-              {product.url || externalLinks.whatsapp ? (
-                <Button href={product.url || externalLinks.whatsapp} arrow="↗" variant="solid">
-                  Buy this coffee
+              <Button href={orderLink(t(orderMessage(product)))} arrow="↗" variant="solid">
+                {t({ id: 'Pesan via WhatsApp', en: 'Order via WhatsApp' })}
+              </Button>
+              {product.url && (
+                <Button href={product.url} arrow="↗">
+                  Shopee
                 </Button>
-              ) : (
-                <>
-                  <p className={styles.soon}>Online ordering is not available yet.</p>
-                  <button type="button" className={styles.visit} onClick={visit}>
-                    Visit us / Contact
-                  </button>
-                </>
               )}
+              <p className={styles.soon}>{t({ id: 'Demo: pesan ini masuk ke pembuat konsep, bukan ke kebun.', en: 'Demo: this message goes to the concept maker, not the farm.' })}</p>
             </div>
           </div>
         </div>

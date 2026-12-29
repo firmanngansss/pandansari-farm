@@ -4,9 +4,11 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
+// Bilah alamat ponsel yang muncul/hilang tidak perlu memicu hitung ulang
+ScrollTrigger.config({ ignoreMobileResize: true })
 
 /**
- * Semua gerak dibaca dari atribut data-*, terpisah dari komponen konten.
+ * Gerak muncul dibaca dari atribut data-*. Parallax ada di styles/parallax.css.
  * Elemen tetap tampil bila skrip ini tidak berjalan.
  */
 export function usePageAnimations(scope: RefObject<HTMLElement | null>) {
@@ -62,29 +64,6 @@ export function usePageAnimations(scope: RefObject<HTMLElement | null>) {
               scrollTrigger: once(el),
             })
           })
-
-          // Parallax berlapis; di ponsel jaraknya diperkecil
-          const shift = desktop ? 7 : 4
-          q('[data-parallax]').forEach((el: Element) => {
-            gsap.fromTo(
-              el,
-              { yPercent: -shift, scale: 1 + (shift * 2 + 2) / 100 },
-              {
-                yPercent: shift,
-                scale: 1 + (shift * 2 + 2) / 100,
-                ease: 'none',
-                scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
-              },
-            )
-          })
-
-          // Hero: foto tertinggal, teks naik dan memudar lebih cepat
-          const hero = q('[data-hero]')[0]
-          if (hero) {
-            const scrollTrigger = { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6 }
-            gsap.to(q('[data-hero-media]'), { yPercent: desktop ? 18 : 10, ease: 'none', scrollTrigger })
-            gsap.to(q('[data-hero-content]'), { y: desktop ? -90 : -40, opacity: 0.2, ease: 'none', scrollTrigger })
-          }
         },
       )
 
