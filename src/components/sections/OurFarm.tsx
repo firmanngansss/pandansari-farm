@@ -8,7 +8,7 @@ export function OurFarm() {
   const { t } = useLang()
   return (
     <section id={sections.farm} className={styles.section} aria-labelledby="farm-title" data-section data-sheet="dark">
-      <Picture photo={photos.farm} sizes="(max-width: 767px) 260vw, 100vw" parallax portrait={{ ratio: '2:3', widths: [640, 960, 1170] }} className={styles.media} />
+      <Picture photo={photos.farm} sizes="(max-width: 767px) 260vw, 100vw" parallax portrait={{ ratio: '2:3', widths: [640, 900] }} className={styles.media} />
       <div className={styles.scrim} />
       <div className={`container ${styles.copy}`} data-steps>
         <ChapterLabel className={styles.label}>{t({ id: '02 / KEBUN KAMI', en: '02 / OUR FARM' })}</ChapterLabel>

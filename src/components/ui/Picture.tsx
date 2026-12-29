@@ -2,10 +2,11 @@ import { useLang } from '../../i18n/context'
 import type { Photo } from '../../content/site'
 import styles from './ui.module.css'
 
-const WIDTHS = [480, 800, 1200, 1600, 2400]
+// Lebih dari 1600 px membuat gulir berat tanpa beda yang terlihat jelas
+const WIDTHS = [480, 800, 1200, 1600]
 
 const src = (id: string, width: number) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=75`
+  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=70`
 
 type Props = {
   photo: Photo

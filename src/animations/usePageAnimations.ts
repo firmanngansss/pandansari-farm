@@ -2,6 +2,7 @@ import type { RefObject } from 'react'
 import { useGSAP } from '@gsap/react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { isOff } from './debug'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 // Bilah alamat ponsel yang muncul/hilang tidak perlu memicu hitung ulang
@@ -23,7 +24,7 @@ export function usePageAnimations(scope: RefObject<HTMLElement | null>) {
         },
         (context) => {
           const { motion, desktop } = context.conditions as { motion: boolean; desktop: boolean }
-          if (!motion) return
+          if (!motion || isOff('animasi')) return
 
           const q = gsap.utils.selector(scope)
           const once = (trigger: Element) => ({ trigger, start: 'top 90%', once: true })

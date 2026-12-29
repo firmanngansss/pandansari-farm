@@ -1,5 +1,6 @@
 import { useLang } from './i18n/context'
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
+import { preloadPhotos } from './animations/preload'
 import { usePageAnimations } from './animations/usePageAnimations'
 import { useSmoothScroll } from './animations/useSmoothScroll'
 import { Footer } from './components/layout/Footer'
@@ -20,6 +21,7 @@ export default function App() {
   const { t } = useLang()
   useSmoothScroll()
   usePageAnimations(main)
+  useEffect(preloadPhotos, [])
 
   return (
     <>

@@ -76,3 +76,8 @@
     opacity: 0.2;
   }
 }
+
+/* Saklar uji: ?tanpa=parallax */
+[data-no-parallax] :is([data-parallax], [data-hero-media], [data-hero-content]) {
+  animation: none !important;
+}

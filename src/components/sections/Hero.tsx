@@ -10,7 +10,7 @@ export function Hero() {
     <section id={sections.home} className={styles.hero} data-section data-hero>
       <div className={styles.media} data-hero-media>
         {/* Ganti dengan <video> saat film tersedia */}
-        <Picture photo={photos.hero} sizes="(max-width: 767px) 220vw, 100vw" priority portrait={{ ratio: '1:2', widths: [480, 800, 1000] }} className={styles.fill} />
+        <Picture photo={photos.hero} sizes="(max-width: 767px) 220vw, 100vw" priority portrait={{ ratio: '1:2', widths: [480, 720, 900] }} className={styles.fill} />
       </div>
       <div className={styles.scrim} />
       <div className={`container ${styles.story}`} data-hero-content>

@@ -9,7 +9,7 @@ export function Contact() {
   const { t } = useLang()
   return (
     <section id={sections.contact} className={styles.section} aria-labelledby="contact-title" data-section>
-      <Picture photo={photos.closing} sizes="(max-width: 767px) 260vw, 100vw" parallax decorative portrait={{ ratio: '2:3', widths: [640, 960, 1170] }} className={styles.media} />
+      <Picture photo={photos.closing} sizes="(max-width: 767px) 260vw, 100vw" parallax decorative portrait={{ ratio: '2:3', widths: [640, 900] }} className={styles.media} />
       <div className={styles.scrim} />
       <div className={`container ${styles.invitation}`} data-steps>
         <ChapterLabel className={styles.label}>{t({ id: '09 / TETAP TERHUBUNG', en: '09 / KEEP IN TOUCH' })}</ChapterLabel>

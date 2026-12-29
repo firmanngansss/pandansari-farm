@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import Lenis from 'lenis'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { isOff } from './debug'
 import { anchorScroll, setLenis } from './scroll'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -9,6 +10,7 @@ gsap.registerPlugin(ScrollTrigger)
 /** Lenis digerakkan oleh ticker GSAP, jadi hanya ada satu loop animasi. */
 export function useSmoothScroll() {
   useEffect(() => {
+    if (isOff('lenis')) return
     const media = gsap.matchMedia()
 
     media.add('(prefers-reduced-motion: no-preference)', () => {
